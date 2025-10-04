@@ -1,0 +1,37 @@
+EJERCICIO 1 – CONCLUSIONES DE PRUEBA DE PERFORMANCE (JMETER)
+-------------------------------------------------------------
+
+CONFIGURACIÓN DE LA PRUEBA:
+• Usuarios (Threads): 20
+• Ramp-Up: 1 segundo
+• Duration: 60 segundos
+• Assertion de tiempo máximo: 1500 ms
+• TPS objetivo: 20 TPS
+
+RESULTADOS DE EJECUCIÓN:
+• Total de peticiones (Samples): 2795
+• TPS promedio alcanzado: 46.3
+• Tiempo de respuesta promedio: 427 ms
+• Tiempo máximo: 752 ms
+• Error Rate (%): 16.67 %
+• Throughput: 46.3 peticiones/segundo
+• Bytes promedio recibidos: 874.9
+
+HALLAZGOS:
+1. El servicio respondió correctamente en la mayoría de las peticiones, con tiempos promedio de 427 ms.
+2. Se alcanzó un rendimiento de 46.3 TPS, más del doble del objetivo mínimo de 20 TPS.
+3. El tiempo de respuesta (p95 < 1.5 s) se cumplió ampliamente.
+4. Sin embargo, el porcentaje de error fue de 16.67 %, superando el 3 % permitido.
+5. Esto sugiere posibles errores de autenticación, saturación del endpoint o rechazos de token.
+
+CONCLUSIONES:
+- Cumplimiento del tiempo de respuesta (≤ 1.5 s): Sí
+- Cumplimiento del TPS (≥ 20): Sí
+- Cumplimiento del Error Rate (< 3 %): No
+- Resultado general: **El servicio cumple con el rendimiento, pero no con la estabilidad esperada.**
+
+RECOMENDACIONES:
+• Revisar las causas de los errores (validar cuerpo JSON o credenciales en users.csv).
+• Implementar validaciones de respuesta más robustas en JMeter (JSON Extractor + Assertion).
+• Repetir la prueba por 5 minutos para observar comportamiento prolongado.
+• Ajustar el endpoint o balanceo si los errores persisten bajo carga sostenida.
